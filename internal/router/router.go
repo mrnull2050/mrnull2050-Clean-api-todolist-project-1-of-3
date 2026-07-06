@@ -30,7 +30,7 @@ func (r *Router) Serve() {
 		v1.GET("/users", r.handler.User.GetAll)
 		v1.GET("/user/:id", r.handler.User.GetUserById)
 		v1.DELETE("/user/:id", r.handler.User.DeleteUser)
-		v1.POST("/user/:id/todo", r.handler.Task.CreateTask)
+		v1.POST("/todo/:id", r.handler.Task.CreateTask)
 		v1.PUT("/todo/:id", r.handler.Task.TaskUpdate)
 		v1.DELETE("/todo/:id", r.handler.Task.DeleteTask)
 		v1.GET("/todo/:id", r.handler.Task.TaskById)
