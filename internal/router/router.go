@@ -6,17 +6,17 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-type UserRouter struct {
-	handler handler.UserHandler
+type Router struct {
+	handler handler.Handlers
 }
 
-func NewUserRouter(handler handler.UserHandler) *UserRouter {
-	return &UserRouter{
+func NewUserRouter(handler handler.Handlers) *Router {
+	return &Router{
 		handler: handler,
 	}
 }
 
-func (ur *UserRouter) Serve() {
+func (r *Router) Serve() {
 	router := gin.Default()
 	router.Use(gin.Logger(), gin.Recovery())
 
@@ -25,15 +25,17 @@ func (ur *UserRouter) Serve() {
 		v1.GET("/user/test", func(ctx *gin.Context) {
 			ctx.JSON(200, "everything is ok")
 		})
-		v1.POST("/user/register", ur.handler.RegisterUser)
-		v1.PUT("/user/update/:id", ur.handler.UpdateUser)
-		v1.GET("/users", ur.handler.GetAll)
-		v1.GET("/user/:id", ur.handler.GetUserById)
-		v1.DELETE("/user/:id", ur.handler.DeleteUser)
-		v1.POST("/user/:id/todo")
-		v1.PUT("/user/:id/todo")
-		v1.DELETE("/user/:id/todo")
-		v1.GET("/user/:id/todo")
+		v1.POST("/user/register", r.handler.User.RegisterUser)
+		v1.PUT("/user/update/:id", r.handler.User.UpdateUser)
+		v1.GET("/users", r.handler.User.GetAll)
+		v1.GET("/user/:id", r.handler.User.GetUserById)
+		v1.DELETE("/user/:id", r.handler.User.DeleteUser)
+		v1.POST("/user/:id/todo", r.handler.Task.CreateTask)
+		v1.PUT("/todo/:id", r.handler.Task.TaskUpdate)
+		v1.DELETE("/todo/:id", r.handler.Task.DeleteTask)
+		v1.GET("/todo/:id", r.handler.Task.TaskById)
+		v1.GET("/todos", r.handler.Task.TasksList)
+
 	}
 	router.Run(":8080")
 }
