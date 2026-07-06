@@ -23,12 +23,14 @@ func main() {
 		log.Fatal("error while opening database {sqlite-3}")
 
 	}
+	wd, _ := os.Getwd()
+	fmt.Println("Working Directory:", wd)
 	fmt.Print("2")
 
 	defer db.Close()
 	instace, err := sqlite3.WithInstance(db, &sqlite3.Config{})
 	if err != nil {
-		log.Fatal("error while getting instance!!!")
+		log.Fatal(err)
 
 	}
 	fmt.Print("3")
@@ -54,7 +56,7 @@ func main() {
 	switch direction {
 	case "up":
 		if err := migrate.Up(); err != nil {
-			log.Fatal("error while get database up")
+			log.Fatal(err)
 
 		}
 	case "down":
